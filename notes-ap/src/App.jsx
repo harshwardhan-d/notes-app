@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from "react";
 import {
   Box,
   Flex,
@@ -10,53 +10,55 @@ import {
   HStack,
   useColorMode,
   useColorModeValue,
-  IconButton
-} from '@chakra-ui/react'
-import { MoonIcon, SunIcon, DeleteIcon } from '@chakra-ui/icons'
-import axios from 'axios'
+  IconButton,
+} from "@chakra-ui/react";
+import { MoonIcon, SunIcon, DeleteIcon } from "@chakra-ui/icons";
+import axios from "axios";
 
 function App() {
-  const { colorMode, toggleColorMode } = useColorMode()
-  const bg = useColorModeValue('gray.50', 'gray.900')
-  const cardBg = useColorModeValue('white', 'gray.700')
+  const { colorMode, toggleColorMode } = useColorMode();
+  const bg = useColorModeValue("gray.50", "gray.900");
+  const cardBg = useColorModeValue("white", "gray.700");
 
-  const [notes, setNotes] = useState([])
-  const [note, setNote] = useState('')
+  const [notes, setNotes] = useState([]);
+  const [note, setNote] = useState("");
 
   // get all notes from backend
   useEffect(() => {
-    axios.get('http://localhost:5000/notes')
-      .then(res => setNotes(res.data))
-      .catch(err => console.log(err))
-  }, [])
+    axios
+      .get("https://notes-app-felu.onrender.com/notes")
+      .then((res) => setNotes(res.data))
+      .catch((err) => console.log(err));
+  }, []);
 
   // add note
   function addNote() {
-    if (!note) return
-    axios.post('http://localhost:5000/notes', { content: note })
-      .then(res => {
-        setNotes([...notes, res.data])
-        setNote('')
+    if (!note) return;
+    axios
+      .post("https://notes-app-felu.onrender.com/notes", { content: note })
+      .then((res) => {
+        setNotes([...notes, res.data]);
+        setNote("");
       })
-      .catch(err => console.log(err))
+      .catch((err) => console.log(err));
   }
 
   // delete note
   function deleteNote(id) {
-    axios.delete(`http://localhost:5000/notes/${id}`)
-      .then(() => setNotes(notes.filter(n => n._id !== id)))
-      .catch(err => console.log(err))
+    axios
+      .delete(`https://notes-app-felu.onrender.com/notes/${id}`)
+      .then(() => setNotes(notes.filter((n) => n._id !== id)))
+      .catch((err) => console.log(err));
   }
 
   return (
     <Box bg={bg} minH="100vh" py={10}>
       <Box maxW="600px" mx="auto" px={4}>
-
         {/* Header */}
         <Flex justify="space-between" align="center" mb={8}>
           <Heading size="lg">📝 My Notes</Heading>
           <IconButton
-            icon={colorMode === 'light' ? <MoonIcon /> : <SunIcon />}
+            icon={colorMode === "light" ? <MoonIcon /> : <SunIcon />}
             onClick={toggleColorMode}
             variant="ghost"
           />
@@ -68,17 +70,21 @@ function App() {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Type your note..."
-            onKeyPress={(e) => e.key === 'Enter' && addNote()}
+            onKeyPress={(e) => e.key === "Enter" && addNote()}
           />
-          <Button colorScheme="teal" onClick={addNote}>Add</Button>
+          <Button colorScheme="teal" onClick={addNote}>
+            Add
+          </Button>
         </HStack>
 
         {/* Notes List */}
         <VStack spacing={3} align="stretch">
           {notes.length === 0 ? (
-            <Text color="gray.500" textAlign="center">No notes yet. Add one!</Text>
+            <Text color="gray.500" textAlign="center">
+              No notes yet. Add one!
+            </Text>
           ) : (
-            notes.map(n => (
+            notes.map((n) => (
               <HStack
                 key={n._id}
                 p={4}
@@ -99,10 +105,9 @@ function App() {
             ))
           )}
         </VStack>
-
       </Box>
     </Box>
-  )
+  );
 }
 
-export default App
+export default App;
