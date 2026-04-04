@@ -31,25 +31,28 @@ function App() {
       .catch((err) => console.log(err));
   }, []);
 
-  // add note
-  function addNote() {
-    if (!note) return;
-    axios
-      .post("https://notes-app-felu.onrender.com/notes", { content: note })
-      .then((res) => {
-        setNotes([...notes, res.data]);
-        setNote("");
-      })
-      .catch((err) => console.log(err));
-  }
+ function addNote() {
+  if (!note) return;
 
-  // delete note
+  axios.post("https://notes-app-felu.onrender.com/notes", { content: note })
+    .then(() => {
+      return axios.get("https://notes-app-felu.onrender.com/notes");
+    })
+    .then((res) => {
+      setNotes(res.data);
+      setNote("");
+    })
+    .catch((err) => console.log(err));
+}
+
   function deleteNote(id) {
-    axios
-      .delete(`https://notes-app-felu.onrender.com/notes/${id}`)
-      .then(() => setNotes(notes.filter((n) => n._id !== id)))
-      .catch((err) => console.log(err));
-  }
+  axios.delete(`https://notes-app-felu.onrender.com/notes/${id}`)
+    .then(() => {
+      return axios.get("https://notes-app-felu.onrender.com/notes");
+    })
+    .then((res) => setNotes(res.data))
+    .catch((err) => console.log(err));
+}
 
   return (
     <Box bg={bg} minH="100vh" py={10}>
